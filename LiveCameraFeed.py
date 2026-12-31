@@ -13,7 +13,7 @@ while True:
     results = model.track(frame, classes = 0, persist = True, verbose = False)
     #creating an annotated frame
     annotated_frame = results[0].plot()
-    cv2.imshow("Live Camera Feed", annotated_frame)
+    #cv2.imshow("Live Camera Feed", annotated_frame)
 
     if results[0].boxes and results[0].boxes.id is not None:
         ids = results[0].boxes.id.numpy()
