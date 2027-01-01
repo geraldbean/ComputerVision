@@ -6,7 +6,7 @@ import numpy as np
 
 model = YOLO("yolov8n.pt")
 
-cap = cv2.VideoCapture("walkers.mp4")
+cap = cv2.VideoCapture("SkatingMikeStrac.mp4")
 
 #keep track of current and next id
 id_map = {}
@@ -22,6 +22,9 @@ cv2.resizeWindow("Tracking", 1280, 720)
 while True:
 
     ret, frame = cap.read()
+    if not ret:
+        print("End of video")
+        break
     res = model.track(frame, classes=[0], persist=True, verbose=False)
     annotated_frame = res[0].plot()
 
@@ -46,9 +49,9 @@ while True:
                 cv2.putText(annotated_frame, f"ID: {sid}", (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 2)
                 cv2.circle(annotated_frame, (cx, cy), 3, (0, 0, 255), -1)
 
-            cv2.imshow("Tracking", annotated_frame)
-            if cv2.waitKey(1) & 0xFF == ord('q'):
-                break
+    cv2.imshow("Tracking", annotated_frame)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
 
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+cv2.waitKey(0)
+cv2.destroyAllWindows()
